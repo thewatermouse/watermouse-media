@@ -1,5 +1,13 @@
 [
  {
+  "id": "rank-gasto-educacao",
+  "path": "/ranking/gasto-com-educacao/",
+  "titulo": "Gasto público com educação (% do PIB): ranking dos países",
+  "tipo": "Ranking · Banco Mundial",
+  "desc": "Gasto público com educação em % do PIB, por país.",
+  "data": "2026-11-29"
+ },
+ {
   "id": "rank-gasto-saude",
   "path": "/ranking/gasto-com-saude/",
   "titulo": "Gasto com saúde (% do PIB): ranking dos países",
