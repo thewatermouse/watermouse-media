@@ -6,7 +6,15 @@
     <atom:link href="https://media.thewatermouse.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notícias internacionais em português, com contexto para o Brasil e a fonte sempre no lugar.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 01 Dec 2026 15:37:07 -0300</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 15:37:06 -0300</lastBuildDate>
+    <item>
+      <title>Como ler um gráfico de dispersão com escala logarítmica, passo a passo</title>
+      <link>https://media.thewatermouse.com/guia-grafico-de-dispersao-escala-logaritmica-2026.html</link>
+      <guid isPermaLink="true">https://media.thewatermouse.com/guia-grafico-de-dispersao-escala-logaritmica-2026.html</guid>
+      <pubDate>Wed, 02 Dec 2026 15:37:06 -0300</pubDate>
+      <category>Mundo</category>
+      <description>Como ler pontos, eixos e a linha de tendência de um gráfico de dispersão, e por que a renda aparece em escala logarítmica.</description>
+    </item>
     <item>
       <title>Correlação não é causa: como ler comparações entre países sem cair em armadilhas</title>
       <link>https://media.thewatermouse.com/guia-correlacao-nao-e-causa-comparar-paises-2026.html</link>
