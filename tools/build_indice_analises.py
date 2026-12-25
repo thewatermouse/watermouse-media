@@ -42,19 +42,19 @@ def build_analises():
     rows = "".join(row(i, "/" + fn, t, d, f"Análise · {int(dd[8:10])} {MESES[int(dd[5:7]) - 1]} {dd[:4]}") for i, (dd, fn, t, d) in enumerate(items, 1))
     desc = "Análises de dados originais da Watermouse Media: cruzamos indicadores do Banco Mundial para mostrar onde o Brasil fica em renda, saúde, desigualdade, energia, floresta e mais."
     h = tpl
-    h = re.sub(r"<title>.*?</title>", "<title>Análises de dados: o Brasil comparado com o mundo | Watermouse Media</title>", h, 1, re.S)
+    h = re.sub(r"<title>.*?</title>", "<title>Análises de dados: o Brasil comparado com o mundo | Watermouse Media</title>", h, count=1, flags=re.S)
     h = h.replace('href="https://media.thewatermouse.com/guias/"', 'href="https://media.thewatermouse.com/analises/"')
     h = h.replace('content="https://media.thewatermouse.com/guias/"', 'content="https://media.thewatermouse.com/analises/"')
-    h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), h, 1)
-    h = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), h, 1)
-    h = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + "Análises de dados" + m.group(2), h, 1)
+    h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + "Análises de dados" + m.group(2), h, count=1)
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: m.group(0).replace('"name": "Guias"', '"name": "Análises de dados"')
-               .replace("/guias/", "/analises/").replace(re.search(r'"description": "([^"]*)"', m.group(0)).group(1), desc), h, 1, re.S)
+               .replace("/guias/", "/analises/").replace(re.search(r'"description": "([^"]*)"', m.group(0)).group(1), desc), h, count=1, flags=re.S)
     h = h.replace('<nav class="mastnav" aria-label="Seções"><a href="/">Notícias</a><a href="/ferramentas/">Ferramentas</a></nav>',
                   '<nav class="mastnav" aria-label="Seções"><a href="/">Notícias</a><a href="/analises/">Análises</a><a href="/guias/">Guias</a><a href="/ferramentas/">Ferramentas</a></nav>')
-    h = re.sub(r"<h1>Guias</h1>", "<h1>Análises de dados</h1>", h, 1)
-    h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Análises <strong>feitas por nós</strong> com dados públicos do Banco Mundial: onde o Brasil fica entre os países, com gráfico próprio, método e limites em cada texto. Quer entender como ler os gráficos? Veja os <a href="/guias/">guias</a>.</p>', h, 1, re.S)
-    h = re.sub(r'<main class="wrap">.*?</main>', lambda m: f'<main class="wrap"><div class="glist">{rows}</div></main>', h, 1, re.S)
+    h = re.sub(r"<h1>Guias</h1>", "<h1>Análises de dados</h1>", h, count=1)
+    h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Análises <strong>feitas por nós</strong> com dados públicos do Banco Mundial: onde o Brasil fica entre os países, com gráfico próprio, método e limites em cada texto. Quer entender como ler os gráficos? Veja os <a href="/guias/">guias</a>.</p>', h, count=1, flags=re.S)
+    h = re.sub(r'<main class="wrap">.*?</main>', lambda m: f'<main class="wrap"><div class="glist">{rows}</div></main>', h, count=1, flags=re.S)
     h = h.replace("Cada guia traz o seu contexto e as ressalvas.", "Cada análise traz a fonte, o recorte de países e os limites do cálculo.")
     out = ROOT / "analises"
     out.mkdir(exist_ok=True)
