@@ -83,6 +83,8 @@ def main():
     t = sub1(r'"image": "[^"]*"', f'"image": "{img_abs}"', t)
     t = sub1(r'"datePublished": "[^"]*"', f'"datePublished": "{spec["date_iso"]}"', t)
     t = sub1(r'"dateModified": "[^"]*"', f'"dateModified": "{spec["date_iso"]}"', t)
+    t = re.sub(r'(<meta property="article:published_time" content=")[^"]*(">)', lambda m: m.group(1) + spec["date_iso"] + m.group(2), t, count=1)
+    t = re.sub(r'(<meta property="article:modified_time" content=")[^"]*(">)', lambda m: m.group(1) + spec["date_iso"] + m.group(2), t, count=1)
     t = sub1(r'"articleSection": "[^"]*"', f'"articleSection": "{label}"', t)
     t = sub1(r'"mainEntityOfPage": "[^"]*"', f'"mainEntityOfPage": "{url}"', t)
     if spec.get("source_url"):
